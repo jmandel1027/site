@@ -1,5 +1,4 @@
 import React from 'react';
-import { Box, Image } from 'rebass';
 
 type IconProps = {
     width: number,
@@ -14,11 +13,12 @@ const Icon = ({
   url,
   image,
 }: IconProps) => (
-  <Box width={width} height={height} pr={3} pt={1} pb={1}>
+  <div className="min-w-0 pr-4 pt-1 pb-1" style={{ width, height }}>
     <a href={url}>
-      <Image src={image} alt={url} />
+      {/* eslint-disable-next-line @next/next/no-img-element -- remote icons; plain <img> keeps the original inline layout */}
+      <img src={image} alt={url} className="min-w-0 max-w-full h-auto" />
     </a>
-  </Box>
+  </div>
 );
 
 export default Icon;

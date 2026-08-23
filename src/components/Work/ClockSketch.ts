@@ -1,51 +1,55 @@
 import type p5Type from 'p5'
 
+type Corners = { Ax: number; Ay: number; Bx: number; By: number; Cx: number; Cy: number; Dx: number; Dy: number };
+
+// The element the canvas is mounted in; the sketch is sized to its width.
+let host: Element | null = null;
 let node = 0;
-let cfg = {};
+let cfg: Corners = { Ax: 0, Ay: 0, Bx: 0, By: 0, Cx: 0, Cy: 0, Dx: 0, Dy: 0 };
+
+const resize = (p5: p5Type, width: number): void => {
+  node = width;
+  p5.resizeCanvas(node, node);
+  cfg = {
+    Ax: node * 0,  //*.05, 
+    Ay: node * 0,  //*.05,
+    Bx: node,  //*.95,
+    By: node * 0,  //*.05,
+    Cx: node,  //*.95, 
+    Cy: node,  //*.95, 
+    Dx: node * 0,  //*.05, 
+    Dy: node,  //*.95,
+  };
+};
 
 export const setupClock = (p5: p5Type, canvasParentRef: Element): void => {
-  const doc = document.getElementsByClassName('sketch-container');
-  node = doc[0].clientWidth;
+  host = canvasParentRef;
+  node = host.clientWidth;
 
   p5.createCanvas(node, node).parent(canvasParentRef)
 
   p5.background(0);
   p5.frameRate(9);
-     
-   cfg = {
-     Ax: node * 0,  //*.05, 
-     Ay: node * 0,  //*.05,
-     Bx: node,  //*.95,
-     By: node * 0,  //*.05,
-     Cx: node,  //*.95, 
-     Cy: node,  //*.95, 
-     Dx: node * 0,  //*.05, 
-     Dy: node,  //*.95,
-   };
+  resize(p5, node);
 }
 
 export const windowResized = (p5: p5Type): void => {
-    const doc = document.getElementsByClassName('sketch-container');
-    node = doc[0].clientWidth;
-    p5.resizeCanvas(node, node);
+  if (host) resize(p5, host.clientWidth);
 };
 
 export const drawClock = (p5: p5Type): void => {
-  const doc = document.getElementsByClassName('sketch-container');
-    
   p5.fill(0, 64);
   p5.rect(0-1, 0-1, node+2, node+2);
   p5.noStroke();
 
 
-  if (node != doc[0].clientWidth) {
-    node = doc[0].clientWidth;
-    p5.resizeCanvas(node, node);
+  if (host && node != host.clientWidth) {
+    resize(p5, host.clientWidth);
   }
 
-  let p = placements(p5, cfg)
+  const p = placements(p5, cfg)
 
-  for (var i = 0; i < p5.minute(); i ++) {
+  for (let i = 0; i < p5.minute(); i ++) {
     p5.line(p.xA[i], p.yA[i], p.xB[i], p.yB[i]).stroke(p5.random(254))
     // strokeWeight(.75);
     p5.smooth();
@@ -67,14 +71,14 @@ export const drawClock = (p5: p5Type): void => {
   } 
 }
 
-export const placements = (p5: p5Type, cfg: any) => {
+export const placements = (p5: p5Type, cfg: Corners) => {
 
-    let lineXa = new Array(15); 
-    let lineYa = new Array(15); 
-    let lineXb = new Array(15); 
-    let lineYb = new Array(15);
+    const lineXa = new Array(15); 
+    const lineYa = new Array(15); 
+    const lineXb = new Array(15); 
+    const lineYb = new Array(15);
   
-    for (var i = 0; i < 8 /*minute()*/; i ++) {
+    for (let i = 0; i < 8 /*minute()*/; i ++) {
       switch (i%4) {
         case 0:
           lineXa[i] = p5.random(cfg.Ax, cfg.Bx);

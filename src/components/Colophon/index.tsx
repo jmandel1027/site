@@ -1,37 +1,36 @@
 import React from 'react';
-import { Box } from 'rebass';
 
-import { LinkStyle } from '../Navigation/styles';
-import { AboutType } from '../About/styles';
+import TextLink from '../Navigation/TextLink';
+import AboutType from '../About/AboutType';
 import Social from '../Social';
 
 const Colophon = () => (
-  <Box width={[1, 3 / 4]} p={[2, 3]} pl={[1, 2]} pt={[3, 4]}>
+  <div className="min-w-0 w-6/8 sm:w-7/8 p-2 pl-4 pt-4 sm:p-4 sm:pl-8 sm:pt-8">
     <AboutType>
       set with &nbsp;
-      <LinkStyle href="https://rsms.me/inter/">
+      <TextLink href="https://rsms.me/inter/">
         Inter
-      </LinkStyle>
+      </TextLink>
       <br />
       built with &nbsp;
-      <LinkStyle href="https://nextjs.org/">
+      <TextLink href="https://nextjs.org/">
         Next
-      </LinkStyle>
+      </TextLink>
       <br />
       hosted with &nbsp;
-      <LinkStyle href="https://vercel.com">
+      <TextLink href="https://vercel.com">
         Vercel
-      </LinkStyle>
+      </TextLink>
       <br />
       part of a &nbsp;
-      <LinkStyle href="https://webring.xxiivv.com/">
+      <TextLink href="https://webring.xxiivv.com/">
         Webring
-      </LinkStyle>
+      </TextLink>
     </AboutType>
     <br />
     <br />
     <Social />
-  </Box>
+  </div>
 );
 
 export default Colophon;

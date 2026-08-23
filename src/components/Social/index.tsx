@@ -1,6 +1,5 @@
 import React from 'react';
-import { Flex } from 'rebass';
-import Icon  from './Icon';
+import Icon from './Icon';
 
 const data = [
   {
@@ -30,9 +29,9 @@ const data = [
 ]
 
 const Social = () => (
-  <Flex wrap="true">
+  <div className="flex min-w-0">
     {data.map(d => <Icon key={d.url} width={d.width} height={d.height} url={d.url} image={d.image} />)}
-  </Flex>
+  </div>
 );
 
 export default Social;
