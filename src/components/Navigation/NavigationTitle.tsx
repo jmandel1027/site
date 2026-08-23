@@ -1,11 +1,11 @@
 import React from 'react';
 
-import { Spanned, LinkStyle } from './styles';
+import TextLink from './TextLink';
 
 const NavigationTitle = () => (
-  <LinkStyle href="/">
-    J<Spanned>ason</Spanned> Mandel
-  </LinkStyle>
+  <TextLink href="/">
+    J<span className="inline-block underline decoration-[#0000ee] navnarrow:hidden">ason</span> Mandel
+  </TextLink>
 );
 
 export default NavigationTitle;

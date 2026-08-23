@@ -36,3 +36,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# next.js generated types (run `next typegen` / `next dev` / `next build`)
+next-env.d.ts

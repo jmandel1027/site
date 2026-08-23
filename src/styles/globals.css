@@ -1,0 +1,59 @@
+/*
+ * Tailwind without Preflight. The site depends on UA defaults that Preflight
+ * resets (inline <img>, <h1> margins), and the port must render identically.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  /* Grid breakpoints carried over from the old rebass theme: 40em / 52em. */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 52rem;
+
+  --animate-fade-in: fade-in 0.5s linear normal;
+  @keyframes fade-in {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+}
+
+/* Type breakpoints carried over from the old styled-components max-width rules. */
+@custom-variant narrow (@media (max-width: 48em));
+@custom-variant wide (@media not all and (max-width: 48em));
+@custom-variant navnarrow (@media (max-width: 50em));
+
+@layer base {
+  html, body {
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
+    color: #fefefe;
+    background-color: #000;
+    font-family: 'Inter', 'Roboto', 'Lato', sans-serif;
+    font-size: 1.6rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .root {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  #__next { height: 100%; }
+
+  * { box-sizing: border-box; }
+
+  a { text-decoration: none; }
+
+  /* Outranks the links' own color, so links inherit; link components rely on this. */
+  a:link, a:visited, a:active {
+    color: inherit;
+  }
+}

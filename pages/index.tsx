@@ -1,50 +1,38 @@
-import { Flex } from 'rebass';
-import type { NextPage } from 'next'
-import styled from 'styled-components';
+import type { NextPage } from 'next';
 
 import Navigation from '../src/components/Navigation';
 import Section from '../src/components/Section';
 import Colophon from '../src/components/Colophon';
 import About from '../src/components/About';
 import Work from '../src/components/Work';
+import Fade from '../src/components/Base/Fade';
 
-import { Fade } from '../src/components/Base/styles';
-import { useWindowDimensions } from '../src/utils';
+const work = true;
 
-const work = true
+const Home: NextPage = () => (
+  <div className="max-w-full">
+    <Fade>
+      <Navigation />
+    </Fade>
+    <Fade>
+      <div className="flex min-w-0">
+        <Section title="about" />
+        <About />
+      </div>
+    </Fade>
+    {work ? (
+      <div className="flex min-w-0">
+        <Section title="work" />
+        <Work />
+      </div>
+    ) : null}
+    <Fade>
+      <div className="flex min-w-0">
+        <Section title="colophon" />
+        <Colophon />
+      </div>
+    </Fade>
+  </div>
+);
 
-const Home: NextPage = () => {
-  const { width, height } = useWindowDimensions();
-  console.log({ width, height }); 
-  return (
-    <HomeWrapper>
-      <Fade>
-        <Navigation />
-      </Fade>
-      <Fade>
-        <Flex wrap='true'>
-          <Section title='about'/>
-          <About />
-        </Flex>
-      </Fade>
-      {work ? (
-        <Flex wrap='true'>
-          <Section title='work'/>
-          <Work />
-        </Flex> 
-      ) : <></>}
-      <Fade>
-        <Flex wrap='true'>
-          <Section title='colophon'/>
-          <Colophon />
-        </Flex>
-      </Fade>
-    </HomeWrapper> 
-  )
-}
-
-export default Home
-
-export const HomeWrapper = styled.div`
-  max-width: 100%;
-`;
+export default Home;
